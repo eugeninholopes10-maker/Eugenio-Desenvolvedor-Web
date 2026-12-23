@@ -181,7 +181,7 @@ window.addEventListener("resize", resizeCanvas);
 drawParticles();
 
 // 6. Briefing para WhatsApp
-const WHATSAPP_NUMBER = "5562999999999"; // Troque para seu DDI + DDD + número
+const WHATSAPP_NUMBER = "5562993669106"; // Troque para seu DDI + DDD + número
 
 document.getElementById("briefing-form").addEventListener("submit", (e) => {
   e.preventDefault();
