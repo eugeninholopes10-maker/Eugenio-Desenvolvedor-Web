@@ -3,191 +3,352 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Eugênio Lopes | Web Developer & Soluções Digitais</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <title>Eugênio Lopes — Desenvolvimento Web de Alto Impacto</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="style.css" />
-  <link rel="stylesheet" href="script.js">
-  <link rel="shortcut icon" href="./imagens/eugenio.jpeg" type="image/x-icon">
 </head>
 <body>
-  <!-- Barra de progresso de leitura -->
-  <div class="scroll-progress" id="scroll-progress"></div>
+  <!-- Barra de progresso de scroll -->
+  <div class="scroll-progress" id="scrollProgress"></div>
 
-  <!-- Fundo animado preto + mel dourado -->
-  <div class="ambient-bg" aria-hidden="true">
-    <span class="orb orb-1"></span>
-    <span class="orb orb-2"></span>
-    <span class="orb orb-3"></span>
-    <canvas id="particles-canvas"></canvas>
-  </div>
+  <!-- Fundo animado com partículas e glow -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <div class="cursor-glow" id="cursorGlow" aria-hidden="true"></div>
 
-  <header>
-    <div class="container nav">
-      <a class="brand" href="#">
-  <span>EUGÊNIO LOPES</span>
-</a>
-      <nav class="nav-links">
-        <a href="#subsistemas">Sub-sites</a>
-        <a href="#servicos">O que eu faço</a>
-        <a href="#trafego">R$ 100 Ads</a>
-        <a href="#contato">Orçamento</a>
+  <!-- Cabeçalho -->
+  <header class="topbar" id="topbar">
+    <div class="container topbar__inner">
+      <a href="#topo" class="brand">
+        <span class="brand__dot"></span>
+        <span>EUGÊNIO <strong>LOPES</strong></span>
+      </a>
+
+      <nav class="nav" aria-label="Navegação principal">
+        <a href="#subsites">Sub-sites</a>
+        <a href="#atuacao">O que eu faço</a>
+        <a href="#metodo">Presença Local</a>
+        <a href="#briefing">Orçamento</a>
       </nav>
-      <a class="btn btn-gold shimmer-btn" href="#contato">Chamar no WhatsApp</a>
+
+      <div class="topbar__actions">
+        <a href="https://instagram.com/eugeniolopes728" target="_blank" rel="noopener" class="icon-link" aria-label="Instagram @eugeniolopes728">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2">
+            <rect x="2" y="2" width="20" height="20" rx="5"></rect>
+            <circle cx="12" cy="12" r="4"></circle>
+            <circle cx="17.5" cy="6.5" r="1" fill="currentColor" stroke="none"></circle>
+          </svg>
+        </a>
+        <a href="https://wa.me/5562993669106?text=Ol%C3%A1%20Eug%C3%AAnio!%20Vi%20seu%20site%20e%20quero%20um%20or%C3%A7amento%20para%20minha%20empresa." target="_blank" rel="noopener" class="btn btn--primary btn--sm magnetic">
+          Chamar no WhatsApp
+        </a>
+      </div>
     </div>
   </header>
 
-  <main>
+  <main id="topo">
+    <!-- HERO -->
     <section class="hero container">
-      <div class="reveal-hero">
-        <span class="eyebrow">
+      <div class="hero__content reveal">
+        <div class="tags">
           <span class="pulse-dot"></span>
-          HTML • CSS • JavaScript • Conversão Local
-        </span>
-        <h1>Sites que transformam cliques em <span>clientes reais</span>.</h1>
-        <p>
-          Desenvolvo landing pages, sites institucionais, catálogos e páginas de venda rápidas e responsivas.
-          Estrutura pronta para receber tráfego pago e guiar o visitante direto para o fechamento.
+          <span>HTML</span>
+          <span>CSS</span>
+          <span>JavaScript</span>
+          <span>Conversão Local</span>
+        </div>
+
+        <h1>
+          Sites que transformam visitantes em
+          <span class="text-gradient" id="typewriter">clientes reais.</span>
+        </h1>
+
+        <p class="hero__lead">
+          Desenvolvo landing pages, sites institucionais, catálogos e páginas de venda
+          rápidas e responsivas. Estrutura moderna pronta para fortalecer a presença digital
+          da sua empresa e guiar o visitante direto para o fechamento no WhatsApp.
         </p>
-        <div class="hero-actions">
-          <a class="btn btn-gold shimmer-btn" href="#subsistemas">Explorar Sub-sites</a>
-          <a class="btn btn-outline" href="#contato">Montar Briefing</a>
+
+        <div class="hero__actions">
+          <a href="#subsites" class="btn btn--primary magnetic">Explorar Sub-sites</a>
+          <a href="#briefing" class="btn btn--ghost magnetic">Montar Briefing</a>
+        </div>
+
+        <div class="hero__socials">
+          <a href="https://wa.me/5562993669106" target="_blank" rel="noopener">WhatsApp: (62) 99366-9106</a>
+          <span class="sep">•</span>
+          <a href="https://instagram.com/eugeniolopes728" target="_blank" rel="noopener">Instagram: @eugeniolopes728</a>
         </div>
       </div>
 
-      <aside class="hero-card tilt-card reveal-hero" style="--delay: 0.15s;">
-        <h3>Foco em Tráfego Pago</h3>
-        <p>
-          Ideal para campanhas enxutas (como testes de R$ 100) com carregamento rápido, CTA visível e prova visual.
+      <aside class="hero__card tilt-card reveal">
+        <div class="card-glow"></div>
+        <span class="eyebrow">Foco em Presença Digital</span>
+        <h3>Performance que passa confiança</h3>
+        <p class="card__desc">
+          Ideal para empresas que querem um visual marcante, carregamento rápido e contato
+          direto com novos clientes.
         </p>
-        <div class="stat-grid">
-          <div class="stat">
-            <strong data-count="100" data-suffix="%">0%</strong>
+
+        <div class="metrics">
+          <div class="metric-box">
+            <strong class="counter" data-target="100" data-suffix="%">0%</strong>
             <span>Responsivo (Mobile First)</span>
           </div>
-          <div class="stat">
-            <strong data-count="2" data-prefix="&lt; " data-suffix="s">&lt; 0s</strong>
+          <div class="metric-box">
+            <strong>&lt; 2s</strong>
             <span>Foco em velocidade</span>
           </div>
-          <div class="stat">
+          <div class="metric-box">
             <strong>HTML/CSS/JS</strong>
             <span>Código limpo e editável</span>
           </div>
-          <div class="stat">
+          <div class="metric-box">
             <strong>WhatsApp</strong>
-            <span>Funil direto para lead</span>
+            <span>Atendimento direto</span>
           </div>
         </div>
       </aside>
     </section>
 
-    <section id="subsistemas" class="container">
-      <div class="section-head reveal">
-        <div>
-          <h2>Sub-sites &amp; Vitrine Interativa</h2>
-          <p>Cada aba simula uma mini-página do seu ecossistema para mostrar o que você entrega.</p>
-        </div>
+    <!-- FAIXA ANIMADA (MARQUEE) -->
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee__track">
+        <span>Landing Pages Profissionais</span><b>✦</b>
+        <span>Catálogos Interativos</span><b>✦</b>
+        <span>Sites para Empresas Locais</span><b>✦</b>
+        <span>Design Mobile First</span><b>✦</b>
+        <span>Botão Direto para WhatsApp</span><b>✦</b>
+        <span>Landing Pages Profissionais</span><b>✦</b>
+        <span>Catálogos Interativos</span><b>✦</b>
+        <span>Sites para Empresas Locais</span><b>✦</b>
+        <span>Design Mobile First</span><b>✦</b>
+        <span>Botão Direto para WhatsApp</span><b>✦</b>
+      </div>
+    </div>
+
+    <!-- VITRINE INTERATIVA DE SUB-SITES -->
+    <section id="subsites" class="section container">
+      <div class="section__head reveal">
+        <span class="eyebrow">Vitrine Interativa</span>
+        <h2>Sub-sites &amp; Demonstrações</h2>
+        <p class="section__lead">
+          Clique nas abas abaixo para explorar como eu estruturo cada tipo de projeto para
+          diferentes segmentos.
+        </p>
       </div>
 
       <div class="tabs reveal" role="tablist">
-        <button class="tab-btn active" data-subsite="web">01. Sites &amp; Landing Pages</button>
-        <button class="tab-btn" data-subsite="barber">02. Sub-site Barbearia</button>
-        <button class="tab-btn" data-subsite="auto">03. Sub-site Auto &amp; Moto</button>
-        <button class="tab-btn" data-subsite="food">04. Sub-site Delivery / Pizza</button>
+        <button class="tab is-active" data-tab="landing">01. Sites &amp; Landing Pages</button>
+        <button class="tab" data-tab="barbearia">02. Sub-site Barbearia</button>
+        <button class="tab" data-tab="auto">03. Sub-site Auto &amp; Moto</button>
+        <button class="tab" data-tab="delivery">04. Sub-site Delivery / Pizza</button>
       </div>
 
-      <div class="subsite-viewer reveal">
-        <div class="browser-bar">
-          <div class="dots"><i></i><i></i><i></i></div>
-          <span id="subsite-url">eugeniolopes.dev/servicos-web</span>
-          <span class="live-tag">● Preview Ativo</span>
+      <div class="browser tilt-card reveal">
+        <div class="browser__bar">
+          <div class="browser__dots">
+            <span></span><span></span><span></span>
+          </div>
+          <div class="browser__url" id="panel-url">eugeniolopes.dev/servicos-web</div>
+          <div class="browser__status"><span class="pulse-dot"></span> Preview Ativo</div>
         </div>
-        <div class="subsite-content" id="subsite-panel"></div>
+
+        <div class="panel" id="panelContent">
+          <div class="panel__main">
+            <span class="eyebrow" id="panel-eyebrow">Hub Principal • Desenvolvimento Web</span>
+            <h3 id="panel-title">Sites Sob Medida &amp; Páginas de Venda</h3>
+            <p id="panel-desc">
+              Estrutura completa para apresentar serviços, portfólio e gerar contatos
+              qualificados para a sua empresa todos os dias.
+            </p>
+            <ul id="panel-items" class="check-list">
+              <li>Hero com proposta clara e impacto visual</li>
+              <li>Seção de provas, projetos e diferenciais</li>
+              <li>Botão direto para WhatsApp</li>
+            </ul>
+            <a href="#briefing" class="btn btn--primary btn--sm magnetic">Quero um modelo assim</a>
+          </div>
+
+          <div class="panel__side">
+            <span class="eyebrow">Destaque do Projeto</span>
+            <strong id="panel-badge">Mais Autoridade</strong>
+            <p id="panel-note">
+              Transmita profissionalismo logo no primeiro segundo em que o cliente abrir o seu link.
+            </p>
+            <div class="mini-bars">
+              <div class="mini-bar"><span style="--w: 96%"></span><small>Visual</small></div>
+              <div class="mini-bar"><span style="--w: 99%"></span><small>Mobile</small></div>
+              <div class="mini-bar"><span style="--w: 94%"></span><small>Conversão</small></div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
 
-    <section id="servicos" class="container">
-      <div class="section-head reveal">
-        <div>
-          <h2>Com o que eu trabalho</h2>
-          <p>Soluções pensadas para prestadores de serviço, comércios locais e criadores.</p>
-        </div>
+    <!-- O QUE EU FAÇO -->
+    <section id="atuacao" class="section container">
+      <div class="section__head reveal">
+        <span class="eyebrow">Especialidades</span>
+        <h2>Com o que eu trabalho</h2>
+        <p class="section__lead">
+          Soluções pensadas para prestadores de serviço, comércios locais e empresas que querem
+          vender mais pela internet.
+        </p>
       </div>
-      <div class="cards">
-        <article class="card tilt-card reveal" style="--delay: 0s;">
+
+      <div class="grid-3">
+        <article class="card tilt-card reveal">
           <div class="card-glow"></div>
+          <div class="card__num">01</div>
           <h3>Landing Pages de Alta Conversão</h3>
-          <p>Páginas objetivas para campanhas de anúncios, captura de contatos e vendas diretas.</p>
-        </article>
-        <article class="card tilt-card reveal" style="--delay: 0.1s;">
-          <div class="card-glow"></div>
-          <h3>Catálogos &amp; Agendamentos</h3>
-          <p>Interfaces interativas com filtros, cards de produtos e redirecionamento inteligente.</p>
-        </article>
-        <article class="card tilt-card reveal" style="--delay: 0.2s;">
-          <div class="card-glow"></div>
-          <h3>Suporte &amp; Publicação</h3>
-          <p>Ajustes de layout, otimização visual e publicação rápida em hospedagem estática.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="trafego" class="container">
-      <div class="section-head reveal">
-        <div>
-          <h2>Estratégia para R$ 100 de Tráfego Pago</h2>
-          <p>Com orçamento curto, o segredo é segmentação geográfica fechada e mensagem direta.</p>
-        </div>
-      </div>
-      <div class="cards">
-        <article class="card tilt-card reveal" style="--delay: 0s;">
-          <div class="card-glow"></div>
-          <h3>1. Raio Local</h3>
-          <p>Segmente cidades e bairros próximos onde você atende ou consegue fechar rápido.</p>
-        </article>
-        <article class="card tilt-card reveal" style="--delay: 0.1s;">
-          <div class="card-glow"></div>
-          <h3>2. Criativo com Prova</h3>
-          <p>Mostre o site rodando na tela (vídeo curto) em vez de apenas texto genérico.</p>
-        </article>
-        <article class="card tilt-card reveal" style="--delay: 0.2s;">
-          <div class="card-glow"></div>
-          <h3>3. Destino Único</h3>
-          <p>Mande o clique para este hub com botão claro de WhatsApp — sem distração.</p>
-        </article>
-      </div>
-    </section>
-
-    <section id="contato" class="container">
-      <div class="briefing reveal">
-        <div>
-          <span class="pill">Gerador de Briefing</span>
-          <h2>Receba clientes com proposta clara</h2>
           <p>
-            Preencha os campos ao lado para gerar automaticamente uma mensagem estruturada para o seu WhatsApp.
+            Páginas objetivas para apresentar sua oferta, destacar diferenciais e transformar
+            visitas em conversas no WhatsApp.
           </p>
+        </article>
+
+        <article class="card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="card__num">02</div>
+          <h3>Catálogos &amp; Agendamentos</h3>
+          <p>
+            Interfaces interativas com abas, filtros, cards de produtos/serviços e
+            redirecionamento inteligente para pedidos.
+          </p>
+        </article>
+
+        <article class="card tilt-card reveal">
+          <div class="card-glow"></div>
+          <div class="card__num">03</div>
+          <h3>Suporte &amp; Publicação</h3>
+          <p>
+            Ajustes de layout, otimização visual para celular e publicação rápida para o seu
+            site entrar no ar sem dor de cabeça.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ESTRATÉGIA DE PRESENÇA LOCAL -->
+    <section id="metodo" class="section container">
+      <div class="section__head reveal">
+        <span class="eyebrow">Método de Trabalho</span>
+        <h2>Estratégia de Presença Digital Local</h2>
+        <p class="section__lead">
+          Um site bonito não basta: ele precisa guiar o cliente da sua cidade ou região até
+          mandar mensagem para você.
+        </p>
+      </div>
+
+      <div class="grid-3">
+        <article class="card tilt-card reveal">
+          <div class="card-glow"></div>
+          <h3>1. Posicionamento Claro</h3>
+          <p>
+            Mostre em poucos segundos o que sua empresa faz, onde atende e por que o cliente
+            deve escolher você.
+          </p>
+        </article>
+
+        <article class="card tilt-card reveal">
+          <div class="card-glow"></div>
+          <h3>2. Experiência com Prova Visual</h3>
+          <p>
+            Demonstre seus serviços com layout moderno, animações fluidas e navegação leve
+            tanto no celular quanto no computador.
+          </p>
+        </article>
+
+        <article class="card tilt-card reveal">
+          <div class="card-glow"></div>
+          <h3>3. Caminho Direto para o Contato</h3>
+          <p>
+            Botões estratégicos levando o visitante direto para o seu WhatsApp ou Instagram,
+            sem distrações.
+          </p>
+        </article>
+      </div>
+    </section>
+
+    <!-- BRIEFING + CONTATO DIRETO -->
+    <section id="briefing" class="section container">
+      <div class="briefing tilt-card reveal">
+        <div class="card-glow"></div>
+        <div class="briefing__info">
+          <span class="eyebrow">Gerador de Briefing</span>
+          <h2>Receba sua proposta direto no WhatsApp</h2>
+          <p>
+            Preencha os campos ao lado para gerar automaticamente uma mensagem estruturada e já
+            abrir a conversa comigo.
+          </p>
+
+          <div class="contact-cards">
+            <a href="https://wa.me/5562993669106" target="_blank" rel="noopener" class="contact-pill">
+              <span>WhatsApp</span>
+              <strong>(62) 99366-9106</strong>
+            </a>
+            <a href="https://instagram.com/eugeniolopes728" target="_blank" rel="noopener" class="contact-pill">
+              <span>Instagram</span>
+              <strong>@eugeniolopes728</strong>
+            </a>
+          </div>
         </div>
 
-        <form class="form-grid" id="briefing-form">
-          <input type="text" id="nome" placeholder="Seu nome ou da sua empresa" required />
-          <select id="servico">
-            <option value="Landing Page para Tráfego Pago">Landing Page para Tráfego Pago</option>
-            <option value="Site Institucional Completo">Site Institucional Completo</option>
-            <option value="Catálogo / Vitrine Interativa">Catálogo / Vitrine Interativa</option>
-            <option value="Sub-site de Nicho (Barbearia, Auto, Delivery)">Sub-site de Nicho</option>
-          </select>
-          <textarea id="detalhes" rows="3" placeholder="Ex.: quero divulgar na região e receber orçamentos no WhatsApp..."></textarea>
-          <button type="submit" class="btn btn-gold shimmer-btn">Gerar Mensagem para WhatsApp</button>
-          <p id="status-msg" class="status-msg"></p>
+        <form id="briefing-form" class="briefing__form">
+          <label class="field">
+            <span>Seu nome ou da empresa</span>
+            <input type="text" id="empresa" placeholder="Ex.: Barbearia Prime" required />
+          </label>
+
+          <label class="field">
+            <span>Tipo de projeto</span>
+            <select id="servico">
+              <option value="Landing Page de Alta Conversão">Landing Page de Alta Conversão</option>
+              <option value="Site Institucional para Empresa">Site Institucional para Empresa</option>
+              <option value="Catálogo ou Cardápio Interativo">Catálogo ou Cardápio Interativo</option>
+              <option value="Portfólio Profissional">Portfólio Profissional</option>
+            </select>
+          </label>
+
+          <label class="field">
+            <span>Conte rapidamente o objetivo</span>
+            <textarea
+              id="objetivo"
+              rows="3"
+              placeholder="Ex.: quero apresentar meus serviços e receber orçamentos no WhatsApp"
+            ></textarea>
+          </label>
+
+          <button type="submit" class="btn btn--primary magnetic">
+            Enviar Briefing no WhatsApp
+          </button>
+          <p id="briefing-output" class="briefing__output" aria-live="polite"></p>
         </form>
       </div>
     </section>
   </main>
 
-  <footer>
-    <div class="container">
-      © <span id="year"></span> Eugênio Lopes — Desenvolvido com HTML, CSS e JavaScript.
+  <!-- Botão flutuante de WhatsApp -->
+  <a
+    href="https://wa.me/5562993669106?text=Ol%C3%A1%20Eug%C3%AAnio!%20Gostaria%20de%20um%20site%20para%20a%20minha%20empresa."
+    target="_blank"
+    rel="noopener"
+    class="wa-float"
+    aria-label="Falar no WhatsApp"
+  >
+    <span class="wa-float__ring"></span>
+    <svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.87 9.87 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm5.78 14.01c-.24.68-1.42 1.3-1.95 1.38-.5.08-1.13.11-1.82-.11-.42-.13-.96-.31-1.65-.61-2.9-1.25-4.79-4.18-4.94-4.38-.14-.2-1.18-1.57-1.18-2.99s.75-2.12 1.01-2.41c.26-.29.58-.36.77-.36h.55c.18 0 .42-.07.66.5.24.58.82 2 .89 2.14.07.14.12.31.02.5-.1.2-.15.32-.29.49-.15.17-.31.38-.44.51-.15.15-.3.31-.13.6.17.29.75 1.24 1.61 2.01 1.11.99 2.04 1.3 2.33 1.44.29.15.46.12.63-.07.17-.2.72-.84.91-1.13.19-.29.39-.24.65-.14.26.1 1.68.79 1.97.94.29.15.48.22.55.34.07.12.07.7-.17 1.38z"/>
+    </svg>
+  </a>
+
+  <footer class="footer container">
+    <span>© 2026 Eugênio Lopes — Desenvolvimento Web em HTML, CSS e JavaScript.</span>
+    <div class="footer__links">
+      <a href="https://wa.me/5562993669106" target="_blank" rel="noopener">WhatsApp (62) 99366-9106</a>
+      <a href="https://instagram.com/eugeniolopes728" target="_blank" rel="noopener">@eugeniolopes728</a>
     </div>
   </footer>
 
